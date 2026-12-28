@@ -64,6 +64,14 @@ The gain arguments are `K L B p`. The program assumes enough reference modes for
 
 The default run also checks the small-gain reversal and compares rational perturbations for `K=2..5`. Finite checks cannot establish the continuous optimum.
 
-[Core.lean](Core.lean) checks the finite order argument in Lean 4.19.0 with the standard library. Run `lean Core.lean`. Given the exclusion of the improving triples, it proves that all entries except a maximum are equal on the test side, and all positive entries except a minimum are equal on the reference side. A full formalization is beyond a one-hour effort without Mathlib. The probability calculations, existence and signs of the moves, and the formulas from the two moments remain paper proofs.
+## Lean verification
+
+Run `nice -n 10 sh check.sh` with Lean 4.19.0 and Std. The proof is partial. It uses the ordered arithmetic of nonnegative scalars, expressed as explicit hypotheses so that the algebra also applies to nonnegative reals.
+
+* [Signs.lean](Signs.lean) proves the weighted tangent inequality, the tilted lower bound and propagation through log-convex moments. For Hᵢ = uⁱGᵢ, `gainSigns` and `strictCutoff` give kHᵢ < Hᵢ₊₁ and 2kHᵢ₊₁ < k(k−1)Hᵢ + Hᵢ₊₂. These give the slope sign for k ≥ 1 and curvature sign for k ≥ 2 at the corresponding indices. The initial tilted-mean law and log-convexity from Cauchy–Schwarz are hypotheses. Here b = K/B, x = ut and p(w) = xw/(1+xw).
+* [Moves.lean](Moves.lean) constructs the pair and triple replacements, verifies the first two moments and proves strict product improvement in the required direction. It uses order density and the positive quadratic-root theorem as outside scalar facts. `testExtremum` and `referenceExtremum` combine the constructions with [Core.lean](Core.lean) under maximality and the respective strict probability comparisons for replacements.
+* [Shape.lean](Shape.lean) derives the equations for A and c and proves P−1 < B ≤ P from the active reference constraint. The gap between the repeated reference weight and the minimum is determined on the nonnegative branch. These are equations with denominators cleared.
+
+The probability law, differentiation and inversion of the Laplace transforms, integration of the kernel signs to prove the strict comparisons, endpoint continuity, compactness, and the smallest-safe-gain argument remain paper proofs. The finite algebra does not prove the global maximum on its own.
 
 Code is MIT licensed. Text is CC BY 4.0. See [LICENSE](LICENSE).

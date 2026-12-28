@@ -94,6 +94,12 @@ With `P` positives the smallest `d` satisfies
 
 Here `P >= B > 1` by Cauchy. Solving on this branch gives the stated formula and `d > 0` forces `B > P-1`. This fixes `P = ceil(B)` and completes the proof.
 
+### An alternative construction checked in Lean
+
+The geometric part of the triple move also has a quadratic proof. Smooth two entries x and y = x+a+b to m and q with m+q = x+y and mq = xy+ab, where a,b are positive. Leave m fixed. Spread q and the third entry w to u,v with u+v = q+w and uv = qw−ab. The sum of the three pairwise products is unchanged, hence so is the sum of squares. The change in the triple product is ab(w−m).
+
+On the test side smooth the two smaller entries, setting m = x+b, q = x+a. Then w ≥ y. On the reference side smooth the two larger entries, setting m = x+a, q = x+b, choosing a smaller than the positive third entry w ≤ x. In both cases the two entries to spread have smaller value l ≥ a and difference d ≥ b. Transfer s from the smaller to the larger, with s(d+s) = ab. The positive root is strictly below a. This gives the replacements in `Spectra.improvements` and keeps all coordinates nonnegative. The analytic comparison of tail probabilities is still needed.
+
 ## 4. A small gain
 
 The sufficient condition cannot simply be dropped. With `K=4`, `L=3`, 128 equal reference weights and `t=1`, the test vector `(4/3,4/3,4/3,0)` beats `(2,2/3,2/3,2/3)`. The check computes both tails.
